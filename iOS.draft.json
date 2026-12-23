@@ -1,0 +1,40 @@
+{
+  "platform": "iOS",
+  "service": "Dylan Heartbeat",
+  "start": "npm run start:railway",
+  "healthcheck": "/healthz",
+  "volume": "/app/data",
+  "https": true,
+  "serverless": false,
+  "replicas": 1,
+  "variables": {
+    "TARGET_API_URL": "",
+    "TARGET_API_KEY": "",
+    "MODEL_NAME": "",
+    "GATEWAY_API_KEY": "${{secret(48, \"abcdef0123456789\")}}",
+    "ADMIN_USER": "admin",
+    "ADMIN_PASSWORD": "${{secret(48, \"abcdef0123456789\")}}",
+    "ALLOW_PUBLIC_API": "true",
+    "DATA_DIR": "/app/data",
+    "TIME_ZONE": "Asia/Shanghai",
+    "TZ": "Asia/Shanghai",
+    "DIARY_ENABLED": "true",
+    "DIARY_DIR": "diary",
+    "DAY_WAKE_AFTER_MINUTES": "60",
+    "NIGHT_WAKE_AFTER_MINUTES": "120",
+    "DAY_CHECK_INTERVAL_MINUTES": "10",
+    "NIGHT_CHECK_INTERVAL_MINUTES": "120",
+    "WAKE_DAY_START_HOUR": "10",
+    "WAKE_DAY_END_HOUR": "24",
+    "WEATHER_ENABLED": "false",
+    "REQUEST_BODY_LIMIT_MB": "8",
+    "PUSH_PROVIDER": "bark",
+    "BARK_KEY": ""
+  },
+  "required": {
+    "TARGET_API_URL": "模型商的完整 HTTPS 聊天接口，通常以 /v1/chat/completions 结尾，不含密钥。",
+    "TARGET_API_KEY": "模型商发给你的 API 密钥，仅在部署时填入 Railway 私密变量。",
+    "MODEL_NAME": "模型的准确 ID，须支持 Chat Completions。",
+    "BARK_KEY": "从 iPhone 的 Bark 应用复制设备密钥，只填密钥，不填网址。"
+  }
+}
